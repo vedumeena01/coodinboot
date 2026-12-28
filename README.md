@@ -1,54 +1,70 @@
-# **Game Theory Project**
+<div align="center">
 
-## **Overview**
-This project explores strategic decision-making through two **game theory** simulations:
+<a href="https://colab.research.google.com/drive/1GBRKPaZ2uXS3UG48mtMpiogUOEt0M3ug?usp=sharing"><picture><source media="(max-width: 640px)" srcset=".github/assets/banner-mobile.svg"><img src=".github/assets/banner.svg" width="100%" alt="Game Theory: market entry and water bidding, played out as games in Python"></picture></a>
 
-1. **The Resource Allocation Challenge** – A bidding-based game where participants manage limited water resources efficiently.  
-2. **Monopoly vs. Competition** – A market strategy game simulating competition between a monopolist and a new entrant.
+<a href="https://colab.research.google.com/drive/1GBRKPaZ2uXS3UG48mtMpiogUOEt0M3ug?usp=sharing"><img src=".github/assets/btn-colab.svg" width="160" alt="Open in Colab"></a>
+<a href="#game-1-sharing-water"><img src=".github/assets/btn-games.svg" width="160" alt="The games"></a>
+<a href="Game%20Theory%20Project.pdf"><img src=".github/assets/btn-report.svg" width="160" alt="Report PDF"></a>
 
-These simulations apply **Nash Equilibrium, optimal bidding, and market strategy** principles to analyze rational decision-making.
+Two small simulations about making decisions when other people are deciding too.
 
----
+<img src="https://img.shields.io/badge/Python-161F2D?style=flat-square&logo=python&logoColor=DCE9F7" height="24" alt="Python"> <img src="https://img.shields.io/badge/Jupyter-161F2D?style=flat-square&logo=jupyter&logoColor=DCE9F7" height="24" alt="Jupyter"> <img src="https://img.shields.io/badge/NumPy-161F2D?style=flat-square&logo=numpy&logoColor=DCE9F7" height="24" alt="NumPy"> <img src="https://img.shields.io/badge/Matplotlib-161F2D?style=flat-square" height="24" alt="Matplotlib">
 
-## **Game 1: The Resource Allocation Challenge**  
-### **Objective**
-Participants act as **Water Users** (Farmers, Factories, Homes) and a **Water Manager**, competing for water resources over **three bidding rounds**. The goal is to meet water demands at the **lowest cost** while balancing bidding strategies.
+</div>
 
-### **Key Features**
-- **Bidding Strategy:** Water is allocated based on highest bids, requiring optimal cost management.
-- **Payoff Matrix:** Players minimize costs while ensuring adequate resource allocation.
-- **Nash Equilibrium:** Players tend to settle on a **stable bidding strategy** to balance supply and cost.
+## Game 1: sharing water
 
-**Implementation:** [Google Colab Notebook](https://colab.research.google.com/drive/1GBRKPaZ2uXS3UG48mtMpiogUOEt0M3ug?usp=sharing)
+A farmer, a factory and a group of homes bid for water over three rounds. There is only enough for half of what they need, so each one tries to get enough without overpaying.
 
----
+- The highest bid is served first, up to a limit per round.
+- If you are short, you raise your next bid by 20%. If you got enough, you lower it by 10%.
 
-## **Game 2: Monopoly vs. Competition**  
-### **Objective**
-A **monopolist (Firm B)** competes with a **new entrant (Firm A)** in a market setting, analyzing strategic pricing and entry decisions.
+What happened in the run saved in the notebook:
 
-### **Key Features**
-- **Firm A (New Entrant):** Decides whether to enter or stay out of the market.
-- **Firm B (Monopolist):** Chooses to **accommodate** or **engage in a price war**.
-- **Nash Equilibrium:** The optimal strategy suggests that Firm A **enters**, and Firm B **accommodates** to avoid losses.
+| Player | Needed | Received | Covered |
+| :-- | --: | --: | --: |
+| Farmer | 37 | 37 | 100% |
+| Factory | 59 | 45 | 76% |
+| Homes | 34 | 34 | 100% |
 
+[Open the notebook](Resource_Allocation.ipynb)
 
+## Game 2: enter the market or stay out
 
----
+One firm owns the market. A new firm decides whether to enter, and the owner decides whether to share the market or start a price war. Each cell shows the payoffs as (new firm, owner):
 
-## **Technologies Used**
-- **Python, Google Colab**
-- **Pandas, NumPy, Matplotlib** (for analysis and visualization)
+| | Owner shares | Owner fights |
+| :-- | :-: | :-: |
+| **New firm enters** | **(1, 1)** | (−4, −3) |
+| **New firm stays out** | (0, 3) | (0, 3) |
 
-## **Potential Applications**
-- **Market Strategy Optimization**
-- **Efficient Resource Allocation**
-- **Game Theory Modeling in Economics**
+Fighting costs the owner more than sharing, so its threat of a price war isn't believable. The expected outcome is that **the new firm enters and the owner shares**.
 
-## **Contributors**
-- Vedprakash Meena
+The notebook plays 1,000 games in which both firms choose at random, then charts the results. That shows how costly it is when nobody plays strategically.
 
-**Contact:** vedumeena01@gmail.com
+[Open the notebook](Monopoly_Competition.ipynb)
 
-## **License**
-This project is licensed under the **MIT License**.
+## Run it
+
+Use the Colab button above, or run the notebooks on your computer:
+
+```bash
+git clone https://github.com/vedumeena01/coodinboot.git
+cd coodinboot
+pip install notebook numpy matplotlib
+jupyter notebook
+```
+
+The [project report](Game%20Theory%20Project.pdf) explains the theory behind both games. See everyone who worked on it on the [contributors page](https://github.com/vedumeena01/coodinboot/graphs/contributors).
+
+## License
+
+Released under the [MIT License](LICENSE).
+
+<div align="center">
+
+<a href="https://github.com/vedumeena01"><img src=".github/assets/footer.svg" width="100%" alt="More projects by Vedprakash Meena"></a>
+
+Built by [Vedprakash Meena](https://github.com/vedumeena01) &nbsp;·&nbsp; [Portfolio](https://vedumeena01.github.io) &nbsp;·&nbsp; [LinkedIn](https://linkedin.com/in/vedprakash-meena-58a427309)
+
+</div>
